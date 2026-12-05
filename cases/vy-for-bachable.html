@@ -57,15 +57,15 @@
                     <!-- Tag + title -->
                     <div class="space-y-1">
                         <span class="inline-flex items-center w-fit text-xl leading-normal font-borel" style="color: #E52900;">Music Notation Editor</span>
-                        <h1 class="text-4xl md:text-5xl font-medium leading-tight md:max-w-[70%]">Building a Design System for Faster Design to Shipping</h1>
+                        <h1 class="text-4xl md:text-5xl font-medium leading-tight md:max-w-[70%]">How Shipping Design as Code Drove Bachable's 10% <span class="whitespace-nowrap">Product-Led</span> MAU Growth</h1>
                     </div>
                     <!-- Description + hashtags -->
                     <div class="md:grid md:grid-cols-5 md:space-x-14 md:items-end flex-col space-y-4 md:space-y-0">
-                        <p class="text-lg text-gray-800 col-span-3">As a founding designer of Bachable.io, I built a design system to give the team a shared foundation from day one: fast to use, consistent in output, and directly connected to the codebase.</p>
+                        <p class="text-lg text-gray-800 col-span-3">As founding designer of Bachable.io, I contribute directly to the codebase: I ship product UI and UX changes as pull requests myself. That kept our team lean and agile, launching new features and improvements fast, and drove 10% product-led growth in monthly active users (MAU).</p>
                         <div class="flex flex-wrap gap-2 md:flex-col md:items-end col-span-2">
                             <span class="rounded-full border border-gray-200 text-gray-700 py-1 px-3 text-sm w-fit">/design-systems</span>
                             <span class="rounded-full border border-gray-200 text-gray-700 py-1 px-3 text-sm w-fit">/ui-design</span>
-                            <span class="rounded-full border border-gray-200 text-gray-700 py-1 px-3 text-sm w-fit">/developer-collaboration</span>
+                            <span class="rounded-full border border-gray-200 text-gray-700 py-1 px-3 text-sm w-fit">/design-engineering</span>
                             <span class="rounded-full border border-gray-200 text-gray-700 py-1 px-3 text-sm w-fit">/shadcn</span>
                         </div>
                     </div>
@@ -105,7 +105,7 @@
 
                 <div class="space-y-2 col-start-1 col-span-3">
                     <h2 class="text-3xl font-medium">Context</h2>
-                    <p class="text-lg text-gray-800">Bachable makes music notation with markdown accessible to musicians with no coding experience, so the product needs to feel intuitive from day one. <br> <br> As a founding team of one designer and one developer, a solid design system meant we could ship and iterate fast without losing consistency.</p>
+                    <p class="text-lg text-gray-800">Bachable makes music notation with markdown accessible to musicians without coding experience, so the product needs to feel intuitive from day one. <br> <br> As a founding team of one designer and one developer, relying on the developer alone to build everything would have meant deprioritizing many features and improvements. Because I ship design straight to code, more of them reach users, and sooner, and in a product-led business that is what brings people back each month.</p>
                 </div>
 
 
@@ -198,7 +198,7 @@
                         <i data-lucide="users" class="w-6 h-6"></i>
                         <div class="pt-12 space-y-1">
                             <h3 class="font-medium">The Team</h3>
-                            <p class="text-gray-600">A tiny cross-functional team of 1 designer and 1 developer. With limited resources, speed and consistency were both non-negotiable.</p>
+                            <p class="text-gray-600">A tiny team of 1 designer and 1 developer. Because I contribute code directly, we stay lean: no extra hires, and design work doesn't wait in the developer's queue, so we can launch and improve fast.</p>
                         </div>
                     </div>
                     <div class="flex flex-col space-y-4 rounded-3xl bg-gray-100 p-6">
@@ -351,62 +351,45 @@
             </div>
 
             <div class="space-y-6">
-                <div class="space-y-2">
-                    <h3 class="text-2xl font-medium">3. Implementation</h3>
-                    <p class="text-lg text-gray-800">The product had a complex UI with the markdown editor, multi-files free and compile logs. New screens were assembled from components, not designed from
-                        scratch.
-                        Design-to-code required
-                        minimal interpretation. The repo is also set up for Claude Code, so I shipped design updates as
-                        pull requests myself, and the developer reviewed code instead of rebuilding it from a Figma file.</p>
+                <!-- Design engineering process: how design updates ship as pull requests via Claude Code, then one of those PRs -->
+                <div class="space-y-6 md:space-y-8">
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-medium">3. Design Engineering Process</h3>
+                        <p class="text-lg text-gray-800">I build new screens and improvements from the design system and ship them as pull requests with Claude Code. The developer reviews code instead of rebuilding a Figma file, so launches and fixes reach users faster.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200 border border-gray-200 rounded-2xl overflow-hidden">
+                            <div class="p-5 space-y-3">
+                                <span class="block w-2 h-2 rounded-full" style="background-color:#F54A00"></span>
+                                <div class="space-y-1">
+                                    <h4 class="text-lg font-medium">Branch and build with the system</h4>
+                                    <p class="text-gray-600">I work on a branch Claude names by our rules, and Claude builds with the design system's tokens and components.</p>
+                                </div>
+                            </div>
+                            <div class="p-5 space-y-3">
+                                <span class="block w-2 h-2 rounded-full" style="background-color:#F54A00"></span>
+                                <div class="space-y-1">
+                                    <h4 class="text-lg font-medium">Checked on every edit</h4>
+                                    <p class="text-gray-600">A hook lints each file Claude touches; typecheck, lint and tests run before it's done.</p>
+                                </div>
+                            </div>
+                            <div class="p-5 space-y-3">
+                                <span class="block w-2 h-2 rounded-full" style="background-color:#F54A00"></span>
+                                <div class="space-y-1">
+                                    <h4 class="text-lg font-medium">Pull request</h4>
+                                    <p class="text-gray-600">I open it; the developer reviews and merges.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- one of the pull requests I opened myself, straight from the design work -->
+                    <figure class="space-y-3">
+                        <div class="bg-white border border-gray-200 p-2 rounded-3xl"><img class="w-full rounded-2xl" src="case-img/bachable-pr.png" alt="A pull request I opened on GitHub: fix(webapp): polish the landing page on phones"></div>
+                        <figcaption class="text-center text-sm text-gray-400">A pull request I opened</figcaption>
+                    </figure>
                 </div>
+            </div>
 
-                <!-- how design updates ship as pull requests via Claude Code -->
-                <div class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="flex flex-col rounded-3xl bg-gray-100 p-6 space-y-6">
-                        <div class="flex items-center justify-between">
-                            <i data-lucide="git-branch" class="w-6 h-6 text-gray-800"></i>
-                            <span class="text-sm text-gray-400">1</span>
-                        </div>
-                        <div class="space-y-1">
-                            <p class="font-medium">Branch</p>
-                            <p class="text-gray-600">I work on new changes on a branch, named by Claude following predefined rules.</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-col rounded-3xl bg-gray-100 p-6 space-y-6">
-                        <div class="flex items-center justify-between">
-                            <i data-lucide="book-open" class="w-6 h-6 text-gray-800"></i>
-                            <span class="text-sm text-gray-400">2</span>
-                        </div>
-                        <div class="space-y-1">
-                            <p class="font-medium">Build with the system</p>
-                            <p class="text-gray-600">Claude follows the repo's rules: use the tokens and components from the design system.</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-col rounded-3xl bg-gray-100 p-6 space-y-6">
-                        <div class="flex items-center justify-between">
-                            <i data-lucide="shield-check" class="w-6 h-6 text-gray-800"></i>
-                            <span class="text-sm text-gray-400">3</span>
-                        </div>
-                        <div class="space-y-1">
-                            <p class="font-medium">Checked on every edit</p>
-                            <p class="text-gray-600">A hook lints each file Claude touches; typecheck, lint and tests run before it's done.</p>
-                        </div>
-                    </div>
-                    <div class="flex flex-col rounded-3xl bg-gray-100 p-6 space-y-6">
-                        <div class="flex items-center justify-between">
-                            <i data-lucide="git-pull-request" class="w-6 h-6 text-gray-800"></i>
-                            <span class="text-sm text-gray-400">4</span>
-                        </div>
-                        <div class="space-y-1">
-                            <p class="font-medium">Pull request</p>
-                            <p class="text-gray-600">The developer reviews and merges.</p>
-                        </div>
-                    </div>
-                    </div>
-                </div>
-
-
+            <!-- product screens: on phones as close to the process as the cards are to each other, a full section's gap on desktop -->
+            <div class="space-y-6 !mt-6 md:!mt-28">
                 <div data-expand class="md:-mx-12 xl:-mx-[calc(9vw+3rem)] rounded-[20px] md:rounded-[32px] overflow-hidden">
                     <div class="bg-gray-100 overflow-hidden rounded-[20px] md:rounded-[32px] p-6 md:p-16">
                         <img class="w-full rounded-xl md:rounded-3xl" src="case-img/bachable-mockup.png" alt="Bachable mockup">
@@ -420,6 +403,15 @@
                 <div data-expand class="md:-mx-12 xl:-mx-[calc(9vw+3rem)] rounded-[20px] md:rounded-[32px] overflow-hidden">
                     <div class="bg-gray-100 overflow-hidden rounded-[20px] md:rounded-[32px] p-6 md:p-16">
                         <img class="w-full rounded-xl md:rounded-3xl" src="case-img/bachable-4.png">
+                    </div>
+                </div>
+                <!-- bachable.io's closing call to action and footer -->
+                <div data-expand class="md:-mx-12 xl:-mx-[calc(9vw+3rem)] rounded-[20px] md:rounded-[32px] overflow-hidden">
+                    <div class="bg-gray-100 overflow-hidden rounded-[20px] md:rounded-[32px] p-6 md:p-16">
+                        <picture>
+                            <source media="(max-width: 767px)" srcset="case-img/bachable-cta-mobile.png">
+                            <img class="w-full rounded-xl md:rounded-3xl" src="case-img/bachable-cta.png" alt="Start writing scores from the browser, without installing anything">
+                        </picture>
                     </div>
                 </div>
                 

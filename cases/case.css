@@ -35,9 +35,13 @@ html, body { overflow-x: clip; }
         margin-right: auto;
     }
 
+    /* a <picture> (a separate phone image) lays its image out as if it sat in the panel directly */
+    [data-expand] > div > picture { display: contents; }
+
     [data-expand] > div > div.relative > img,
     [data-expand] > div > div.relative > video,
     [data-expand] > div > img,
+    [data-expand] > div > picture > img,
     [data-expand] > div > video {
         display: block;
         width: auto;

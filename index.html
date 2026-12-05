@@ -179,14 +179,14 @@
                             <div class="relative h-72 max-h-[240px] overflow-hidden" style="background-color: #FF4D00;">
                                 <div class="absolute inset-0 group-hover:backdrop-saturate-200 transition-all duration-300"></div>
                                 <img src="cases/case-img/bachable-mockup.png"
-                                    class="absolute md:left-10 left-8 top-10 w-[130%] max-w-none rounded-t-xl"
+                                    class="absolute md:left-10 left-8 top-10 w-[130%] max-w-none rounded-t-xl min-h-[240px] object-cover object-left-top"
                                     alt="Bachable mockup">
                             </div>
                         </div>
                         <div class="px-4 pt-8 pb-6 space-y-0">
                             <span class="inline-flex items-center w-fit text-base leading-normal font-borel" style="color: #E52900;">Music Notation Editor</span>
                             <div class="space-y-2">
-                                <p class="text-2xl font-medium">Building a Design System for Faster Design to Shipping
+                                <p class="text-2xl font-medium">How Shipping Design as Code Drove Bachable's 10% Product-Led MAU Growth
                                 </p>
                                 <p class="text-gray-500">Bachable, Sweden</p>
                             </div>
@@ -230,7 +230,10 @@
                             <div class="relative h-72 max-h-[240px] overflow-hidden" style="background-color: #1D2C63;">
                                 <!-- the two website animations in floating phones whose tops run off the card, their bottoms
                                      resting above the card's edge, so the moving parts (skyline price tags, agents and $ badges) are in view -->
-                                <div class="absolute left-[3%] md:left-[9%] bottom-16 md:bottom-5 w-[46%] md:w-[39%] [container-type:inline-size] transition-transform duration-500 ease-out group-hover:-translate-y-2">
+                                <!-- fixed phone widths so the card's top edge always falls in a white gap of the screen
+                                     (above the headline below lg, above the paragraph from lg) instead of cutting through text -->
+                                <div class="absolute inset-x-0 bottom-5 flex justify-center gap-5">
+                                <div class="relative shrink-0 w-[min(130px,44%)] lg:w-[192px] [container-type:inline-size] transition-transform duration-500 ease-out group-hover:-translate-y-2">
                                     <!-- same phone as the Homebase case hero: the white screen with the animation at its bottom
                                          sits under mockup.svg, whose frame and status bar are drawn on top -->
                                     <div class="absolute left-[5.373cqw] top-[4.984cqw] w-[89.292cqw] h-[194.3cqw] overflow-hidden rounded-[13.927cqw] bg-white">
@@ -240,7 +243,7 @@
                                     <img src="cases/case-img/mockup.svg" class="relative block w-full h-auto" alt="">
                                     <span class="absolute bottom-[7.2cqw] left-1/2 -translate-x-1/2 w-[32%] h-[1.1cqw] min-h-[3px] rounded-full bg-white shadow-[0_0_3px_rgba(0,0,0,0.45)]"></span>
                                 </div>
-                                <div class="absolute right-[3%] md:right-[9%] bottom-16 md:bottom-5 w-[46%] md:w-[39%] [container-type:inline-size] transition-transform duration-500 ease-out group-hover:-translate-y-2">
+                                <div class="relative shrink-0 w-[min(130px,44%)] lg:w-[192px] [container-type:inline-size] transition-transform duration-500 ease-out group-hover:-translate-y-2">
                                     <!-- same phone as the Homebase case hero: the white screen with the animation at its bottom
                                          sits under mockup.svg, whose frame and status bar are drawn on top -->
                                     <div class="absolute left-[5.373cqw] top-[4.984cqw] w-[89.292cqw] h-[194.3cqw] overflow-hidden rounded-[13.927cqw] bg-white">
@@ -249,6 +252,7 @@
                                     </div>
                                     <img src="cases/case-img/mockup.svg" class="relative block w-full h-auto" alt="">
                                     <span class="absolute bottom-[7.2cqw] left-1/2 -translate-x-1/2 w-[32%] h-[1.1cqw] min-h-[3px] rounded-full bg-white shadow-[0_0_3px_rgba(0,0,0,0.45)]"></span>
+                                </div>
                                 </div>
                             </div>
                         </div>
