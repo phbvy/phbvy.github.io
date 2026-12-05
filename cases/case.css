@@ -36,7 +36,9 @@ html, body { overflow-x: clip; }
     }
 
     [data-expand] > div > div.relative > img,
-    [data-expand] > div > img {
+    [data-expand] > div > div.relative > video,
+    [data-expand] > div > img,
+    [data-expand] > div > video {
         display: block;
         width: auto;
         max-width: 100%;
@@ -76,6 +78,8 @@ html, body { overflow-x: clip; }
         border-radius: 1rem !important;         /* rounded-2xl */
         overflow: hidden;
     }
+    /* a card that is already its own framed panel (the closing card) keeps it without extra padding */
+    [data-expand][data-bare] { padding: 0; }
     /* device mockups that run to their edges get more room inside the frame */
     [data-expand][data-frame-pad] { padding: 1.25rem; }
     /* the hero under the intro shows the same picture as the case's card on the home page:

@@ -30,12 +30,19 @@
     // so scrolling through them keeps it full screen and only the images change
     const block = el => el.closest('[data-pin]') || el;    // a pinned card sits in its pin block
     // two cards are back to back when nothing visible sits between them (only wrappers or spacing)
+    // (content hidden at this screen size, like a phone-only heading, doesn't count)
     const backToBack = (a, b) => {
         const range = document.createRange();
         range.setStartAfter(block(a));
         range.setEndBefore(block(b));
-        const between = range.cloneContents();
-        return !between.textContent.trim() && !between.querySelector('img, video, svg, canvas, iframe, picture');
+        const shown = el => el && el.getClientRects().length > 0;
+        const walker = document.createTreeWalker(range.commonAncestorContainer, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            if (!range.intersectsNode(n) || block(a).contains(n) || block(b).contains(n)) continue;
+            if (n.nodeType === 3 ? n.textContent.trim() && shown(n.parentElement)
+                : n.matches('img, video, svg, canvas, iframe, picture') && shown(n)) return false;
+        }
+        return true;
     };
     cards.forEach(card => {
         const last = groups[groups.length - 1];
@@ -45,7 +52,8 @@
     });
     // inside a run of cards the background never leaves the screen, so snapping each card would only
     // tug the page back and forth between neighbours; only cards that stand alone snap into place
-    groups.forEach(g => { if (g.length > 1) g.forEach(card => { card.style.scrollSnapAlign = 'none'; }); });
+    // (a card marked data-snap still snaps, for runs of full-screen slides that should settle one by one)
+    groups.forEach(g => { if (g.length > 1) g.forEach(card => { if (!card.hasAttribute('data-snap')) card.style.scrollSnapAlign = 'none'; }); });
     }
     // the hero under the intro never snaps, and snapping waits for the reader's first scroll
     cards[0].classList.add('is-first');
@@ -102,7 +110,13 @@
             // (offsetWidth/Height are the layout size, unaffected by the current transform)
             const box = inner || card;
             let full = vw / box.offsetWidth;
-            if (vw >= 768) full = Math.min(full, (vh * 0.92) / box.offsetHeight);
+            // data-fill-height: the image is cut off at the card's top edge (a cropped phone, say),
+            // so the card fills the full window height instead of leaving a strip above it
+            const fit = card.hasAttribute('data-fill-height') ? 1 : 0.92;
+            if (vw >= 768) full = Math.min(full, (vh * fit) / box.offsetHeight);
+            // data-max-scale: a short, wide card would otherwise blow up to span an ultrawide window
+            // (soft image, and it grows over its neighbours); cap how far it zooms
+            if (card.dataset.maxScale) full = Math.min(full, parseFloat(card.dataset.maxScale));
             const s = 1 + (full - 1) * p;
             card.style.transform = p ? `scale(${s})` : '';
             card.style.borderRadius = `${corners.get(card) * (1 - p)}px`;

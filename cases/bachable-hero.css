@@ -15,9 +15,9 @@
 }
 
 @media (min-width: 768px) {
-    .bh-hero {
+    .bh-hero:not(.bh-hero--phone) {
         height: auto;
-        aspect-ratio: 1.89;
+        aspect-ratio: 800 / 463;
     }
 }
 
@@ -31,7 +31,7 @@
 }
 
 @media (min-width: 768px) {
-    .bh-stage {
+    .bh-hero:not(.bh-hero--phone) .bh-stage {
         width: 1180px;
     }
 }
@@ -47,7 +47,7 @@
 }
 
 @media (min-width: 768px) {
-    .bh-icon {
+    .bh-hero:not(.bh-hero--phone) .bh-icon {
         left: calc(50% + var(--desktop-x));
         top: calc(50% + var(--desktop-y));
         width: 40px;
@@ -104,7 +104,7 @@
 }
 
 @media (min-width: 768px) {
-    .bh-heading {
+    .bh-hero:not(.bh-hero--phone) .bh-heading {
         font-size: 48px;
     }
 }
@@ -145,7 +145,7 @@
 }
 
 @media (min-width: 768px) {
-    .bh-button {
+    .bh-hero:not(.bh-hero--phone) .bh-button {
         height: 40px;
     }
 }
@@ -173,5 +173,31 @@
     .bh-button,
     .bh-icon svg.bh-accent {
         transition: none;
+    }
+}
+
+/* Desktop and phone versions side by side, sharing one scroll: the columns are in the ratio of
+   the two scenes' aspect ratios (1.89 and a phone's ~0.6), so both come out the same height */
+.bh-pair {
+    display: block;
+}
+
+.bh-hero--phone {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .bh-pair {
+        display: grid;
+        width: 89.1%;
+        margin-inline: auto;
+        grid-template-columns: 800fr 255fr;
+        gap: 24px;
+    }
+
+    .bh-hero--phone {
+        display: block;
+        height: 100%;
+        border-radius: 28px;
     }
 }

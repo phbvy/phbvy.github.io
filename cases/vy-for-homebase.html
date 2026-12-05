@@ -349,7 +349,7 @@
                                 <div class="relative h-72 max-h-[240px] overflow-hidden" style="background-color: #FF4D00;">
                                     <div class="absolute inset-0 group-hover:backdrop-saturate-200 transition-all duration-300"></div>
                                     <img src="case-img/bachable-mockup.png"
-                                        class="absolute left-10 top-10 w-[130%] max-w-none rounded-t-xl"
+                                        class="absolute left-10 top-10 w-[130%] max-w-none rounded-t-xl min-h-[240px] object-cover object-left-top"
                                         alt="Bachable mockup">
                                 </div>
                             </div>
@@ -397,15 +397,15 @@
     <script>lucide.createIcons();</script>
     <script src="case.js"></script>
     <script>
-        // each animation plays once when it comes into view, and again from the start on hover (or tap)
+        // each animation plays from the start when it comes into view. With a mouse it plays once and
+        // replays on hover; touch screens have no hover, so there it replays every time it's scrolled back into view
+        const noHover = matchMedia('(hover: none)').matches;
         document.querySelectorAll('video[data-play-once]').forEach(v => {
             const play = () => { v.currentTime = 0; v.play().catch(() => {}); };
             new IntersectionObserver((entries, io) => {
-                if (entries[0].isIntersecting) { play(); io.disconnect(); }
+                if (entries[0].isIntersecting) { play(); if (!noHover) io.disconnect(); }
             }, { threshold: 0.6 }).observe(v);
-            v.addEventListener('mouseenter', play);
-            // touch screens have no hover, so a tap replays it there
-            v.addEventListener('click', play);
+            if (!noHover) v.addEventListener('mouseenter', play);
         });
     </script>
 </body>
