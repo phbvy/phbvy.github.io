@@ -27,14 +27,13 @@
         input:hover,
         input:focus,
         button:hover,
-        button:focus { box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.4) !important; outline: none; }
+        button:focus-visible { box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.4) !important; outline: none; }
         /* Message bar: the ring goes on the whole bar, not the input inside it */
         #commentform input:hover, #commentform input:focus { box-shadow: none !important; }
         #commentform:focus-within { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.4) !important; }
 
-        /* Gallery: no hover effects, keep the focus ring for keyboard users */
-        #bento button:hover:not(:focus-visible),
-        #bento button:focus:not(:focus-visible) { box-shadow: none !important; }
+        /* same as the case cards: a blue-500 border inside the light blue ring */
+        #bento button:hover, #bento button:focus-visible { box-shadow: 0 0 0 1px #3b82f6, 0 0 0 5px rgba(96, 165, 250, 0.4) !important; }
 
     </style>
     <script src="scripts.js"></script>
@@ -44,9 +43,9 @@
 
 </head>
 
-<body style="background-color: #fbfbfb;">
+<body style="background-color: #FFFFFF;">
     <div id="start"></div>
-    <a style="box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05),inset 4px 2px 8px rgb(0 0 0 / 0.02);"
+    <a
                     class="border border-gray-200 bg-white hover:border-gray-400 p-2 w-fit text-center rounded-full transition-all duration-300"
         href="#start" id="backToTopBtn" title="Go to top"><i data-lucide="arrow-up"
             class="w-6 h-6 text-gray-900"></i></a>
@@ -56,9 +55,9 @@
         <!-- Nav + hero. Phones: the photo is full-bleed (no frame, edge to edge, full screen height)
              and the nav floats on top of it. md and up: framed hero below the nav, as before. -->
         <div class="relative -mx-4 -mt-6 md:mx-0 md:mt-0 md:space-y-8">
-        <nav style="background-color: #F7F7F8; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);"
+        <nav style="background-color: #F4F4F5;"
                     class="absolute top-4 inset-x-0 z-20 md:static border border-gray-200 mx-auto p-1.5 rounded-[32px] w-fit flex flex-wrap justify-center md:gap-1">
-            <a style="box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.06);"
+            <a
                         class="bg-white border border-gray-200 rounded-3xl text-gray-900 py-2 px-4 md:px-6 md:w-fit w-fill"
                 href="#start" aria-current="page">Home</a>
             <a class="border border-transparent hover:text-gray-900 rounded-3xl py-2 px-4 md:px-6 md:w-fit w-fill text-gray-500 transition-colors"
@@ -72,7 +71,7 @@
 
         <div id="meet"
             class="md:bg-white md:border md:border-gray-200 md:rounded-[36px] md:p-3">
-            <div class="md:rounded-[24px] overflow-hidden md:border md:border-gray-100 px-4 pb-6 pt-24 md:p-5 space-y-2 h-[100svh] md:h-[70vh] bg-cover bg-center bg-[url('img/hero-img.small.jpg')] grid content-end">
+            <div class="md:rounded-[24px] overflow-hidden px-4 pb-6 pt-24 md:p-5 space-y-2 h-[100svh] md:h-[70vh] bg-cover bg-center bg-[url('img/hero-img.small.jpg')] grid content-end">
 
                 <div class="grid grid-cols-2 md:grid-cols-4 justify-items-start space-y-2 w-ful">
 
@@ -91,8 +90,8 @@
                 </div>
 
                  <div class="grid grid-cols-4 justify-items-end">
-                    <div style="background: linear-gradient(to bottom, #1F38FA, #1C33E5); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);"
-                        class="border border-[#1A2FD6] rounded-3xl overflow-hidden py-3 px-4 col-start-3 col-span-2 animate md:col-start-1 md:col-span-full md:max-w-[calc(50cqw-8px)]">
+                    <div style="background-color: #1F38FA;"
+                        class="border border-[#1F38FA] rounded-3xl overflow-hidden py-3 px-4 col-start-3 col-span-2 animate md:col-start-1 md:col-span-full md:max-w-[calc(50cqw-8px)]">
                         <p class="text-white text-4xl font-medium">Hi Vy👋</p>
                     </div>
                 </div>
@@ -196,7 +195,7 @@
                     </a>
                    
                     <a href="cases/vy-for-canda.html"
-                        style="box-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.1),inset 4px 2px 8px rgb(0 0 0 / 0.02);;"
+                        style="box-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.1),inset 4px 2px 8px rgb(0 0 0 / 0.02);"
                     class="group hover:border-blue-500 bg-white rounded-3xl border border-gray-200 transition-all duration-300 ease-out cursor-pointer block animate no2 p-3 ">
                         <div
                             class="rounded-2xl overflow-hidden border border-gray-100">
@@ -223,7 +222,7 @@
 
                 <div class="flex flex-col md:grid md:grid-cols-2 md:gap-4 space-y-4 md:space-y-0">
  <a href="cases/vy-for-homebase.html"
-                        style="box-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.1),inset 2px 2px 4px rgb(0 0 0 / 0.02);"
+                        style="box-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.1),inset 4px 2px 8px rgb(0 0 0 / 0.02);"
                     class="group hover:border-blue-500 bg-white rounded-3xl border border-gray-200 rounded-3xl transition-all duration-300 ease-out cursor-pointer block animate no2 p-3 ">
                         <div
                             class="rounded-2xl overflow-hidden border border-gray-100">
@@ -303,12 +302,12 @@
 
 
             <div class="grid grid-cols-2 md:grid-cols-4 justify-items-end space-y-2 py-6">
-                <div style="background: linear-gradient(to bottom, #1F38FA, #1C33E5); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);" class="border border-[#1A2FD6] rounded-3xl py-3 px-4 col-start-3 col-span-2 animate md:col-start-1 md:col-span-full md:max-w-[calc(50cqw-8px)]">
+                <div style="background-color: #1F38FA;" class="border border-[#1F38FA] rounded-3xl py-3 px-4 col-start-3 col-span-2 animate md:col-start-1 md:col-span-full md:max-w-[calc(50cqw-8px)]">
                     <p class="text-white text-4xl font-medium">Wow Vy! Cool stuff🔥</p>
                 </div>
 
-                <div style="background: linear-gradient(to bottom, #1F38FA, #1C33E5); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);"
-                    class="border border-[#1A2FD6] rounded-3xl overflow-hidden py-3 px-4 col-start-2 col-span-3 animate no2 md:col-start-1 md:col-span-full md:max-w-[calc(50cqw-8px)]">
+                <div style="background-color: #1F38FA;"
+                    class="border border-[#1F38FA] rounded-3xl overflow-hidden py-3 px-4 col-start-2 col-span-3 animate no2 md:col-start-1 md:col-span-full md:max-w-[calc(50cqw-8px)]">
                     <p class="text-white text-4xl font-medium">What's your story?</p>
                 </div>
             </div>
@@ -337,9 +336,9 @@
                     products.</div>
 
                 <a href="https://drive.google.com/file/d/1dw75q7IGML_zM46VFcP7OhHHZeQ7bBRv/view" target="_blank"
-                    style="box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.06);"
-                    class="border border-gray-200 bg-white rounded-3xl overflow-hidden col-start-1 col-span-2 flex flex-col gap-4  p-3 animate no2 hover:border-blue-500 transition-all duration-200 w-fit">
-                    <div class="bg-gray-50 rounded-xl px-4 py-3 flex-shrink-0 w-80 space-y-2">
+                    style="box-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.1),inset 4px 2px 8px rgb(0 0 0 / 0.02);"
+                    class="group hover:border-blue-500 bg-white border border-gray-200 rounded-3xl transition-all duration-300 ease-out cursor-pointer block animate no2 p-3 col-start-1 col-span-2 md:col-span-full md:max-w-[calc(50cqw-8px)] w-full">
+                    <div class="rounded-2xl overflow-hidden border border-gray-100 bg-gray-50 px-6 py-5 space-y-2">
                         <!-- Name / header -->
                         <div class="flex items-center gap-2 pb-2 border-b border-gray-200">
                             <div class="w-6 h-6 rounded-full bg-gray-300 flex-shrink-0"></div>
@@ -381,9 +380,9 @@
                         </div>
                       
                     </div>
-                    <div class="flex flex-col px-2 pb-2 min-w-0">
-                        <span class="text-sm text-gray-400">Attachment</span>
-                        <span class="font-medium text-2xl truncate">Vy_Resume.pdf</span>
+                    <div class="px-4 pt-8 pb-6 min-w-0">
+                        <span class="inline-flex items-center w-fit text-base leading-normal font-borel text-gray-500">Attachment</span>
+                        <p class="text-2xl font-medium truncate">Vy_Resume.pdf</p>
 
                     </div>
                 </a>
@@ -393,12 +392,12 @@
                     I take photos sometimes in my free time 📷</div>
 
                 <!-- Photo attachment: bento grid -->
-                <div id="bento"
-                    class="border border-gray-200 bg-white rounded-3xl col-start-1 col-span-2 md:col-span-full md:max-w-[calc(50cqw-8px)] w-full p-3 flex flex-col gap-4 animate no2">
+                <div id="bento" style="box-shadow: 0 1px 1px 0 rgb(0 0 0 / 0.1),inset 4px 2px 8px rgb(0 0 0 / 0.02);"
+                    class="bg-white border border-gray-200 rounded-3xl col-start-1 col-span-2 md:col-span-full md:max-w-[calc(50cqw-8px)] w-full p-3 animate no2">
                     <div data-bento-grid class="grid grid-cols-2 md:grid-cols-4 gap-1.5 auto-rows-[110px] md:auto-rows-[90px]"></div>
-                    <div class="flex flex-col px-2 pb-2 min-w-0">
-                        <span class="text-sm text-gray-400">Attachment</span>
-                        <span data-bento-label class="font-medium text-2xl truncate">Photos</span>
+                    <div class="px-4 pt-8 pb-6 min-w-0">
+                        <span class="inline-flex items-center w-fit text-base leading-normal font-borel text-gray-500">Attachment</span>
+                        <p data-bento-label class="text-2xl font-medium truncate">Photos</p>
                     </div>
                 </div>
 
@@ -408,8 +407,8 @@
 
                 <div
                     class="grid grid-cols-2 md:grid-cols-4 justify-items-end col-start-1 col-span-2 md:col-span-4 w-full">
-                    <div style="background: linear-gradient(to bottom, #1F38FA, #1C33E5); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);"
-                        class="border border-[#1A2FD6] rounded-3xl overflow-hidden py-3 px-4 col-start-3 col-span-2 animate no2 md:col-start-1 md:col-span-full md:max-w-[calc(50cqw-8px)]">
+                    <div style="background-color: #1F38FA;"
+                        class="border border-[#1F38FA] rounded-3xl overflow-hidden py-3 px-4 col-start-3 col-span-2 animate no2 md:col-start-1 md:col-span-full md:max-w-[calc(50cqw-8px)]">
                         <p class="text-white text-4xl font-medium">Let's keep in touch!</p>
                     </div>
 
@@ -480,12 +479,12 @@
             </div>
 
             <!-- Message bar: grey type area with the Send button as the "selected" pill, like the nav -->
-            <form id="commentform" style="background-color: #F7F7F8; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);"
+            <form id="commentform" style="background-color: #F4F4F5;"
                 class="flex items-center gap-1 p-1.5 rounded-[32px] border border-gray-200 hover:border-blue-500 transition-all duration-300 ease-out">
                 <input type="text" oninput=typingEffect() id="messagecontent" name="usermesssage"
                     placeholder="Try this..." style="color: #1F38FA;"
                     class="grow min-w-0 bg-transparent border-0 text-ellipsis py-2 px-4 text-xl placeholder-shown:italic placeholder:text-gray-400 focus:outline-none">
-                <button class="shrink-0 bg-gradient-to-b from-[#1F38FA] to-[#1C33E5] border border-[#1A2FD6] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_1px_2px_rgba(0,0,0,0.06)] rounded-[26px] py-2 px-5 md:px-6 text-white text-2xl font-medium transition-all duration-200"
+                <button class="shrink-0 bg-[#1F38FA] hover:bg-[#1C33E5] border border-[#1F38FA] rounded-[26px] py-2 px-5 md:px-6 text-white text-2xl font-medium transition-all duration-200"
                     type="submit">Send</button>
             </form>
 
