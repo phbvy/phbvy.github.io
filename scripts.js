@@ -14,12 +14,12 @@ function slide() {
     for (var i = 0; i < slides.length; i++) {
         var el = slides[i];
         // Vy's hero bubbles play on load instead (see below); the sent "Hi Vy" bubble still waits for scroll
-        if (el.closest('#meet') && !el.classList.contains('border-[#1A2FD6]')) continue;
+        if (el.closest('#meet') && !el.classList.contains('border-[#1F38FA]')) continue;
         // ...and "Hi Vy" waits until those have started, so it never jumps ahead of them
         if (el.closest('#meet') && !window.heroStarted) continue;
         if (el.getBoundingClientRect().top < (windowHeight - elementVisible)) {
             // Blue bubbles (sent messages) grow from the bottom-right; everything else from the left
-            if (el.classList.contains("border-[#1A2FD6]")) {
+            if (el.classList.contains("border-[#1F38FA]")) {
                 el.classList.add("from-right");
             }
             // Already scrolled past it: show right away, don't hold up the queue
@@ -42,8 +42,8 @@ function createChatBubble(comment) {
     if (comment != "") {
         const messageBubble = document.createElement("div");
         messageBubble.innerHTML += comment;
-        messageBubble.classList.add("border", "border-[#1A2FD6]", "rounded-3xl", "text-ellipsis", "break-word", "overflow-hidden", "p-4", "col-span-2", "col-start-3", "md:col-start-1", "md:col-span-full", "md:max-w-[calc(50cqw-8px)]", "text-white", "text-4xl", "font-medium","animate", "from-right", "slide");
-        messageBubble.style.cssText = "background: linear-gradient(to bottom, #1F38FA, #1C33E5); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);";
+        messageBubble.classList.add("border", "border-[#1F38FA]", "rounded-3xl", "text-ellipsis", "break-word", "overflow-hidden", "p-4", "col-span-2", "col-start-3", "md:col-start-1", "md:col-span-full", "md:max-w-[calc(50cqw-8px)]", "text-white", "text-4xl", "font-medium","animate", "from-right", "slide");
+        messageBubble.style.cssText = "background-color: #1F38FA;";
         return messageBubble;
     }
 };
@@ -226,98 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Group stacked chat bubbles like a messages app: where two bubbles from the same side
-// sit right on top of each other, the corners they share on that side get tight.
-(function () {
-    const TIGHT = '6px';
-    const GAP = 20;         // max vertical gap (px) for two bubbles to count as one group
-
-    function pageOffset(el) {
-        // offsetTop/Left ignore transforms, so the reveal animation doesn't throw this off
-        let top = 0, left = 0, node = el;
-        while (node) { top += node.offsetTop; left += node.offsetLeft; node = node.offsetParent; }
-        return { top, left, bottom: top + el.offsetHeight, right: left + el.offsetWidth };
-    }
-
-    function bubbles() {
-        return [...document.querySelectorAll(
-            '.rounded-3xl.py-3.px-4, #displaymessagecontainer > *, #displaymessagecontainer2 > *, #bento, a[href*="drive.google"]'
-        )].filter((el) => el.offsetWidth > 0 && el.offsetHeight > 0 && !el.closest('nav, form'));
-    }
-
-    // Case cards on the home page.
-    // Phones (one column): fully rounded, no grouping. Desktop grid: left-column cards get a tight
-    // top-left corner (the first one joins the message above); right-column cards stay fully rounded.
-    function caseCards() {
-        const cards = [...document.querySelectorAll('#by a[href*="vy-for-"]')].filter((el) => el.offsetWidth > 0);
-        if (!cards.length) return [];
-        const boxes = cards.map((el) => ({ el, box: pageOffset(el) }));
-        const oneColumn = boxes.every((c) => Math.abs(c.box.left - boxes[0].box.left) < 4);
-        if (oneColumn) return []; // phones: cards stay fully rounded
-        // Desktop grid: left-column cards get the tight top-left corner; right-column cards stay fully rounded.
-        // The first card joins the message above it.
-        const leftEdge = Math.min(...boxes.map((c) => c.box.left));
-        const left = boxes.filter((c) => Math.abs(c.box.left - leftEdge) <= 4);
-        left.forEach(({ el }) => { el.style.borderTopLeftRadius = TIGHT; });
-        left.sort((a, b) => a.box.top - b.box.top);
-        return [left[0]];
-    }
-
-    function group() {
-        // Reset every card, including ones that only group on phones
-        // Reset first, then set corners (so nothing set below gets wiped)
-        const all = [...bubbles(), ...document.querySelectorAll('#by a[href*="vy-for-"]')];
-        all.forEach((el) => {
-            el.style.borderTopLeftRadius = el.style.borderBottomLeftRadius = '';
-            el.style.borderTopRightRadius = el.style.borderBottomRightRadius = '';
-        });
-        const list = bubbles().map((el) => {
-            const sent = el.classList.contains('border-[#1A2FD6]');
-            return { el, sent, box: pageOffset(el) };
-        }).concat(caseCards().map((c) => ({ ...c, sent: false })))
-          .sort((a, b) => a.box.top - b.box.top);
-
-        list.forEach((cur, i) => {
-            // The closest bubble above on the same side, aligned to the same edge
-            for (let j = i - 1; j >= 0; j--) {
-                const prev = list[j];
-                if (prev.sent !== cur.sent) continue;
-                const aligned = cur.sent
-                    ? Math.abs(prev.box.right - cur.box.right) < 4
-                    : Math.abs(prev.box.left - cur.box.left) < 4;
-                if (!aligned) continue;
-                const gap = cur.box.top - prev.box.bottom;
-                if (gap >= 0 && gap <= GAP) {
-                    if (cur.sent) {
-                        prev.el.style.borderBottomRightRadius = TIGHT;
-                        cur.el.style.borderTopRightRadius = TIGHT;
-                    } else {
-                        prev.el.style.borderBottomLeftRadius = TIGHT;
-                        cur.el.style.borderTopLeftRadius = TIGHT;
-                    }
-                }
-                break;
-            }
-        });
-    }
-
-    let pending = false;
-    function schedule() {
-        if (pending) return;
-        pending = true;
-        requestAnimationFrame(() => { pending = false; group(); });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        schedule();
-        // Re-group when bubbles are added or shown (chat replies, typing bubble)
-        new MutationObserver(schedule).observe(document.body, {
-            childList: true, subtree: true, attributes: true, attributeFilter: ['class']
-        });
-    });
-    window.addEventListener('load', schedule);
-    window.addEventListener('resize', schedule);
-})();
 
 // Borel text: add a marker-style scribble underline that draws in on hover (see .scribble in main.css).
 // Each scribble is drawn at its real pixel size (no stretching), and its measured length drives the
@@ -384,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     const now = performance.now() / 1000;
     document.querySelectorAll('#meet .animate:not(.slide)').forEach((el) => {
-        if (el.classList.contains('border-[#1A2FD6]')) return;
+        if (el.classList.contains('border-[#1F38FA]')) return;
         const start = Math.max(now, nextRevealAt);
         el.style.animationDelay = (start - now) + 's';
         el.classList.add('slide');
