@@ -126,10 +126,10 @@ b {
   }
 }
 
-/* Raised pill: soft sheen + light edges. Shared by the card cursor and the card category tags */
+/* Flat pill (no sheen or shadow, matching the case pages). Shared by the card cursor and the card category tags */
 .pill-raised {
-  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0) 100%);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 1px 1px rgba(0, 0, 0, 0.06);
+  background-image: none;
+  box-shadow: none;
 }
 
 /* Multiplayer-style cursor over case cards: an arrow at the pointer tip with a "View Project" label.
@@ -171,8 +171,6 @@ b {
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.12),
-    0 6px 16px -4px rgba(0, 0, 0, 0.25);
   transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
 .card-cursor-target,
